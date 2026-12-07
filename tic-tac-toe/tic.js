@@ -1,1 +1,12 @@
-console.log("how are you?")
+// @ts-check
+
+const board = document.querySelector("#board");
+console.log(board);
+
+const firstButton = document.querySelector("#board button");
+console.log(firstButton.dataset.square);
+
+const allButtons = document.querySelectorAll("#board button");
+console.log(allButtons);
+const len = allButtons.length;
+console.log(len);
