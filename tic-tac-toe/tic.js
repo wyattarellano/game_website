@@ -1,5 +1,6 @@
 // @ts-check
 
+/** @type {(null | "X" | "O")[]} */
 const board = Array(9).fill(null);
 /** @type {"X" | "O"} */
 let turn = "X";
@@ -20,18 +21,19 @@ const wins = [
   [2, 4, 6],
 ];
 
-function win() {
+/**
+ * This function changes the result if the game is over
+ */
+function checkEnd() {
   for (const line of wins) {
-    let check = new Set([board[line[0]], board[line[1]], board[line[2]]]);
+    const check = new Set([board[line[0]], board[line[1]], board[line[2]]]);
     if (check.size === 1 && !check.has(null)) {
-      if (check.has("X")) {
-        result = "X";
-        return;
-      } else {
-        result = "O";
-        return;
-      }
+      result = board[line[0]];
+      return;
     }
+  }
+  if (!board.includes(null)) {
+    result = "draw";
   }
 }
 
@@ -69,7 +71,7 @@ function move(button) {
   } else {
     record(button);
     button.textContent = turn;
-    win();
+    checkEnd();
     switchTurn();
   }
 }
