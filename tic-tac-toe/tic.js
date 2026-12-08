@@ -77,10 +77,10 @@ function over() {
 
 /**
  *
- * @param {HTMLElement} button
+ * @param {number} boardSpot
  */
-function record(button) {
-  gameState.board[Number(button.dataset.square)] = gameState.turn;
+function record(boardSpot) {
+  gameState.board[boardSpot] = gameState.turn;
 }
 
 function switchTurn() {
@@ -96,10 +96,11 @@ function switchTurn() {
  * @param {HTMLElement} button
  */
 function move(button) {
-  if (over() || gameState.board[Number(button.dataset.square)] !== null) {
+  const boardSpot = Number(button.dataset.square);
+  if (over() || gameState.board[boardSpot] !== null) {
     return;
   } else {
-    record(button);
+    record(boardSpot);
     button.textContent = gameState.turn;
     checkEnd();
     switchTurn();
