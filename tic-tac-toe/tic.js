@@ -8,6 +8,7 @@ let turn = "X";
 let result = null;
 
 const allButtons = document.querySelectorAll("#board button");
+const message = document.querySelector("#message");
 
 /** @type {number[][]} */
 const wins = [
@@ -20,6 +21,22 @@ const wins = [
   [0, 4, 8],
   [2, 4, 6],
 ];
+
+/**
+ * This function changes the msg based on the result
+ */
+function changeMsg() {
+  if (!(message instanceof HTMLElement)) {
+    return;
+  }
+  if (result === null) {
+    message.textContent = `${turn}'s turn!`;
+  } else if (result !== "draw") {
+    message.textContent = `${result} WINS!`;
+  } else {
+    message.textContent = "Draw!";
+  }
+}
 
 /**
  * This function changes the result if the game is over
@@ -73,6 +90,7 @@ function move(button) {
     button.textContent = turn;
     checkEnd();
     switchTurn();
+    changeMsg();
   }
 }
 
@@ -83,3 +101,5 @@ for (const button of allButtons) {
     }
   });
 }
+
+changeMsg();
