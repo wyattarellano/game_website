@@ -1,11 +1,20 @@
 // @ts-check
 
-/** @type {(null | "X" | "O")[]} */
-const board = Array(9).fill(null);
-/** @type {"X" | "O"} */
-let turn = "X";
-/** @type {null | "X" | "O" | "draw"} */
-let result = null;
+/**
+ * @typedef {Object} State
+ * @property {(null | "X" | "O")[]} board
+ * @property {"X" | "O"} turn
+ * @property {null | "X" | "O" | "draw"} result
+ */
+
+/**
+ * @type {State}
+ */
+const gameState = {
+  board: Array(9).fill(null),
+  turn: "X",
+  result: null,
+};
 
 const allButtons = document.querySelectorAll("#board button");
 const message = document.querySelector("#message");
@@ -29,10 +38,10 @@ function changeMsg() {
   if (!(message instanceof HTMLElement)) {
     return;
   }
-  if (result === null) {
-    message.textContent = `${turn}'s turn!`;
-  } else if (result !== "draw") {
-    message.textContent = `${result} WINS!`;
+  if (gameState.result === null) {
+    message.textContent = `${gameState.turn}'s turn!`;
+  } else if (gameState.result !== "draw") {
+    message.textContent = `${gameState.result} WINS!`;
   } else {
     message.textContent = "Draw!";
   }
@@ -43,14 +52,18 @@ function changeMsg() {
  */
 function checkEnd() {
   for (const line of wins) {
-    const check = new Set([board[line[0]], board[line[1]], board[line[2]]]);
+    const check = new Set([
+      gameState.board[line[0]],
+      gameState.board[line[1]],
+      gameState.board[line[2]],
+    ]);
     if (check.size === 1 && !check.has(null)) {
-      result = board[line[0]];
+      gameState.result = gameState.board[line[0]];
       return;
     }
   }
-  if (!board.includes(null)) {
-    result = "draw";
+  if (!gameState.board.includes(null)) {
+    gameState.result = "draw";
   }
 }
 
@@ -59,7 +72,7 @@ function checkEnd() {
  * @returns {boolean}
  */
 function over() {
-  return result !== null;
+  return gameState.result !== null;
 }
 
 /**
@@ -67,14 +80,14 @@ function over() {
  * @param {HTMLElement} button
  */
 function record(button) {
-  board[Number(button.dataset.square)] = turn;
+  gameState.board[Number(button.dataset.square)] = gameState.turn;
 }
 
 function switchTurn() {
-  if (turn === "X") {
-    turn = "O";
+  if (gameState.turn === "X") {
+    gameState.turn = "O";
   } else {
-    turn = "X";
+    gameState.turn = "X";
   }
 }
 
@@ -83,11 +96,11 @@ function switchTurn() {
  * @param {HTMLElement} button
  */
 function move(button) {
-  if (over() || board[Number(button.dataset.square)] !== null) {
+  if (over() || gameState.board[Number(button.dataset.square)] !== null) {
     return;
   } else {
     record(button);
-    button.textContent = turn;
+    button.textContent = gameState.turn;
     checkEnd();
     switchTurn();
     changeMsg();
