@@ -45,3 +45,12 @@ export function switchTurn() {
     gameState.turn = "X";
   }
 }
+
+/**
+ * reset board
+ */
+export function reset() {
+  gameState.board.fill(null);
+  gameState.turn = "X";
+  gameState.result = null;
+}

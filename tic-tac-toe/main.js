@@ -1,12 +1,12 @@
 // @ts-check
 import { gameState } from "./state.js";
-import { changeMsg } from "./ui.js";
-import { checkEnd, over, record, switchTurn } from "./logic.js";
+import { changeMsg, clearButtons } from "./ui.js";
+import { checkEnd, over, record, switchTurn, reset } from "./logic.js";
 
 const allButtons = document.querySelectorAll("#board button");
+const newGameButton = document.querySelector("#new-game");
 
 /**
- *
  * @param {HTMLElement} button
  */
 function move(button) {
@@ -27,6 +27,14 @@ for (const button of allButtons) {
     if (button instanceof HTMLElement) {
       move(button);
     }
+  });
+}
+
+if (newGameButton instanceof HTMLElement) {
+  newGameButton.addEventListener("click", () => {
+    reset();
+    clearButtons();
+    changeMsg();
   });
 }
 
