@@ -1,0 +1,34 @@
+/* Center everything on the page */
+body {
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+/* The board: a 3x3 grid */
+#board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 6px;
+  justify-content: center;
+}
+
+/* Each square */
+#board button {
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* The status message */
+#message {
+  font-size: 1.5rem;
+  min-height: 2rem;
+}
+
+/* The New Game button */
+#new-game {
+  font-size: 1rem;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+}
