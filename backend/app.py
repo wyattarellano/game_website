@@ -1,9 +1,14 @@
+from typing import Literal
+import sqlite3
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from typing import Literal
 
 app = FastAPI()
+Path("backend/database").mkdir(exist_ok=True)
+connection = sqlite3.connect("backend/database/results.db", check_same_thread=False)
+connection.execute("CREATE TABLE IF NOT EXISTS results (game TEXT, result TEXT)")
 
 
 class Result(BaseModel):
@@ -26,7 +31,10 @@ def game_results():
 
 @app.post("/api/results")
 def add_result(result: Result):
-    results.append(result)
+    connection.execute(
+        "INSERT INTO results (game, result) VALUES (?, ?)", (result.game, result.result)
+    )
+    connection.commit()
     return result
 
 
