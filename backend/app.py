@@ -16,9 +16,6 @@ class Result(BaseModel):
     result: Literal["X", "O", "draw"]
 
 
-results: list[Result] = []
-
-
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
@@ -26,7 +23,8 @@ def health():
 
 @app.get("/api/results")
 def game_results():
-    return results
+    rows = connection.execute("SELECT game, result FROM results").fetchall()
+    return [Result(game=game, result=result) for game, result in rows]
 
 
 @app.post("/api/results")
