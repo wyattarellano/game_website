@@ -2,6 +2,7 @@
 import { gameState } from "./state.js";
 import { changeMsg, clearButtons } from "./ui.js";
 import { checkEnd, over, record, switchTurn, reset } from "./logic.js";
+import { saveIfOver } from "./api.js";
 
 const allButtons = document.querySelectorAll("#board button");
 const newGameButton = document.querySelector("#new-game");
@@ -17,6 +18,7 @@ function move(button) {
     record(boardSpot);
     button.textContent = gameState.turn;
     checkEnd();
+    saveIfOver();
     switchTurn();
     changeMsg();
   }
