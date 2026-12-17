@@ -1,6 +1,6 @@
 // @ts-check
 import { gameState } from "./state.js";
-import { changeMsg, clearButtons } from "./ui.js";
+import { changeMsg, clearButtons, writeScoreboard } from "./ui.js";
 import { checkEnd, over, record, switchTurn, reset } from "./logic.js";
 import { saveIfOver } from "./api.js";
 
@@ -41,3 +41,4 @@ if (newGameButton instanceof HTMLElement) {
 }
 
 changeMsg();
+writeScoreboard();

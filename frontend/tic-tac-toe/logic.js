@@ -54,3 +54,20 @@ export function reset() {
   gameState.turn = "X";
   gameState.result = null;
 }
+
+/**
+ * Count the total
+ * @param {{ game:(  "tic-tac-toe" ), result: ("X" | "O" | "draw")}[]} totals
+ * @returns
+ */
+export function countTotal(totals) {
+  const gameWins = {
+    X: 0,
+    O: 0,
+    draw: 0,
+  };
+  for (const win of totals) {
+    gameWins[win.result] += 1;
+  }
+  return gameWins;
+}

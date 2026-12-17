@@ -20,8 +20,26 @@ export async function sendResult(result) {
   }
 }
 
-export function saveIfOver() {
+export async function saveIfOver() {
   if (gameState.result !== null) {
     sendResult(gameState.result);
+  }
+}
+
+/**
+ * Gets the results from api results
+ * @returns JSON
+ */
+export async function getResults() {
+  try {
+    const response = await fetch("/api/results", {});
+    if (!response.ok) {
+      console.error("Server rejected:", response.status);
+    } else {
+      const data = await response.json();
+      return data;
+    }
+  } catch (error) {
+    console.error("Could not reach server");
   }
 }
